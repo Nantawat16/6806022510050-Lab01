@@ -11,7 +11,15 @@ const equipmentList = document.querySelector('#equipment-list')
 
 for (const item of items) {
   const li = document.createElement('li')
-  const status = item.available ? 'ว่าง' : 'ถูกยืม'
-  li.textContent = `${item.name} - ${status}`
+
+  const nameSpan = document.createElement('span')
+  nameSpan.className = 'item-name'
+  nameSpan.textContent = item.name
+
+  const statusSpan = document.createElement('span')
+  statusSpan.className = `status-badge ${item.available ? 'available' : 'borrowed'}`
+  statusSpan.textContent = item.available ? 'ว่าง' : 'ถูกยืม'
+
+  li.append(nameSpan, statusSpan)
   equipmentList.appendChild(li)
 }
